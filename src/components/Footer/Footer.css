@@ -1,0 +1,266 @@
+/* =========================================
+   PREMIUM WEDDING FOOTER
+========================================= */
+
+.footer-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 75px 24px 28px;
+
+  color: #f8f0dc;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(198, 161, 91, 0.13),
+      transparent 60%
+    ),
+    var(--green-deep);
+
+  text-align: center;
+}
+
+/* Subtle inner border */
+
+.footer-section::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+
+  border: 1px solid rgba(198, 161, 91, 0.23);
+
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 760px);
+  margin: auto;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.footer-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin: 0;
+
+  color: #d8bd87;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.footer-eyebrow span {
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.footer-ornament {
+  width: min(230px, 75%);
+  margin: 23px auto 25px;
+}
+
+.footer-ornament .ornament-divider {
+  opacity: 0.85;
+}
+
+/* =========================================
+   CLOSING MESSAGE
+========================================= */
+
+.footer-section h2 {
+  max-width: 650px;
+  margin: 0 auto;
+
+  color: #f6ead0;
+
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+
+  text-wrap: balance;
+}
+
+.footer-message {
+  max-width: 440px;
+  margin: 15px auto 30px;
+
+  color: rgba(248, 240, 220, 0.72);
+
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+}
+
+/* =========================================
+   COUPLE NAMES
+========================================= */
+
+.footer-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0;
+
+  color: #f0dfbb;
+
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.footer-ampersand {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 0.85em;
+}
+
+/* =========================================
+   DATE
+========================================= */
+
+.footer-date {
+  margin-top: 15px;
+
+  color: #d8bd87;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.footer-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+
+  width: min(220px, 70%);
+  margin: 34px auto 0;
+
+  color: var(--gold);
+}
+
+.footer-bottom-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(198, 161, 91, 0.45);
+}
+
+/* =========================================
+   CREDIT
+========================================= */
+
+.footer-credit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 28px;
+
+  color: rgba(248, 240, 220, 0.58);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.footer-credit svg {
+  color: #d6ad70;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .footer-section {
+    padding: 58px 20px 24px;
+  }
+
+  .footer-section::before {
+    inset: 9px;
+  }
+
+  .footer-eyebrow {
+    gap: 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .footer-eyebrow span {
+    width: 15px;
+  }
+
+  .footer-section h2 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+
+  .footer-message {
+    margin: 13px auto 25px;
+    font-size: 1rem;
+  }
+
+  .footer-names {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 1.65rem;
+  }
+
+  .footer-ampersand {
+    font-size: 1.1rem;
+  }
+
+  .footer-date {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-bottom {
+    margin-top: 27px;
+  }
+
+  .footer-credit {
+    margin-top: 22px;
+    font-size: 0.62rem;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-section * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

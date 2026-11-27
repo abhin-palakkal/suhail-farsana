@@ -1,0 +1,2 @@
+.music-button,.scroll-top{position:fixed;z-index:30;display:flex;align-items:center;justify-content:center;gap:6px;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;color:#f8f0dc;background:var(--green);box-shadow:0 7px 22px rgba(20,38,24,.18)}.music-button{top:18px;right:18px}.music-button.is-playing{animation:musicPulse 1.8s ease-in-out infinite}@keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,.2)}50%{box-shadow:0 0 0 8px rgba(198,161,91,0)}}
+@media(max-width:650px){.music-button{top:14px;right:14px;width:44px;height:44px}}

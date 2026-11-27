@@ -1,0 +1,2 @@
+.floating-actions{position:fixed;z-index:20;right:22px;bottom:22px}.share-button{padding:13px 19px;box-shadow:0 8px 24px rgba(20,38,24,.2)}
+@media(max-width:650px){.floating-actions{right:14px;bottom:16px}.share-button{padding:11px 14px;font-size:.72rem}}

@@ -1,0 +1,1 @@
+.ornament-divider{display:flex;align-items:center;justify-content:center;gap:8px;width:150px;margin:17px auto;color:var(--gold)}.ornament-divider span{height:1px;flex:1;background:currentColor}.ornament-divider svg{width:38px;height:15px;overflow:visible}.ornament-divider path{stroke:currentColor;stroke-width:1}.ornament-divider--light{color:var(--gold-soft)}

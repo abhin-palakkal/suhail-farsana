@@ -1,0 +1,575 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: min(900px, 100svh);
+  padding: clamp(76px, 9vh, 112px) var(--gutter) 110px;
+  overflow: hidden;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(198, 161, 91, 0.3);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 23px;
+  border: 1px solid rgba(198, 161, 91, 0.13);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 850px);
+  margin: auto;
+  animation: heroRise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-bismillah {
+  margin: 0 auto 14px;
+  color: var(--green);
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.hero-eyebrow {
+  margin-bottom: 22px;
+}
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto;
+  color: var(--green);
+  font: 500 clamp(2.6rem, 7.5vw, 5.4rem)/1.06 var(--display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hero-names span {
+  max-width: 100%;
+}
+.hero-names em {
+  margin: 3px 0;
+  color: var(--gold);
+  font: italic 0.62em var(--serif);
+  line-height: 1;
+}
+.hero .ornament-divider {
+  margin: 19px auto;
+}
+.hero-subtitle {
+  max-width: 650px;
+  margin: 0 auto 17px;
+  color: var(--brown);
+  font: clamp(1.2rem, 2.7vw, 1.65rem)/1.45 var(--serif);
+  text-wrap: balance;
+}
+.hero-date-highlight {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 auto 25px;
+  padding: 11px 25px 12px;
+  border-block: 1px solid var(--gold);
+  background: rgba(198, 161, 91, 0.07);
+  animation: softRise 0.8s 0.3s both;
+}
+.hero-date-label {
+  color: #a17d42;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.hero-date-highlight p {
+  margin: 0;
+  color: var(--green);
+  font: 600 clamp(1rem, 2.4vw, 1.25rem)/1.4 var(--serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hero-event-details {
+  position: relative;
+  width: min(100%, 600px);
+  margin: 0 auto 18px;
+  padding: 22px 28px 24px;
+  border: 1px solid rgba(198, 161, 91, 0.6);
+  background: rgba(255, 253, 247, 0.68);
+  box-shadow: 0 12px 34px rgba(57, 44, 23, 0.045);
+}
+.hero-event-details::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(198, 161, 91, 0.18);
+  pointer-events: none;
+}
+.hero-event-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #a17d42;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.hero-event-details h2 {
+  margin: 0 0 19px;
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+}
+.hero-event-info {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 22px;
+  width: min(100%, 470px);
+  margin: auto;
+}
+.hero-event-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+  min-width: 0;
+}
+.hero-event-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(198, 161, 91, 0.5);
+  border-radius: 50%;
+  color: #b88e49;
+  background: rgba(198, 161, 91, 0.06);
+}
+.hero-event-item small {
+  display: block;
+  margin-bottom: 3px;
+  color: #a17d42;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.hero-event-item p {
+  margin: 0;
+  color: var(--brown);
+  font: 500 clamp(1rem, 2vw, 1.2rem)/1.35 var(--serif);
+}
+.hero-info-divider {
+  width: 1px;
+  height: 43px;
+  background: rgba(198, 161, 91, 0.45);
+}
+.hero-discover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 7px;
+  color: var(--green);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: gap 0.25s;
+}
+.hero-discover-link:hover {
+  gap: 15px;
+}
+.hero-discover-link svg {
+  animation: arrowFloat 1.8s ease-in-out infinite;
+}
+.hero-branch {
+  position: absolute;
+  z-index: 1;
+  width: clamp(100px, 16vw, 175px);
+  color: #829071;
+  opacity: 0.22;
+  pointer-events: none;
+}
+.hero-branch--left {
+  top: 2%;
+  left: -35px;
+  animation: branchSway 8s ease-in-out infinite alternate;
+}
+.hero-branch--right {
+  right: -35px;
+  bottom: 8%;
+  transform: scaleX(-1);
+  animation: branchSway 9s ease-in-out infinite alternate-reverse;
+}
+.hero-floating-leaves {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.floating-leaf {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 13px;
+  height: 23px;
+  border-radius: 100% 0 100% 0;
+  background: #829477;
+  opacity: 0;
+  animation: leafBurst 3.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+.floating-leaf:nth-child(3n) {
+  background: #c6a15b;
+}
+.floating-leaf:nth-child(4n) {
+  background: #52745b;
+}
+.floating-leaf-1 {
+  --x: -35vw;
+  --y: -25vh;
+  --r: -80deg;
+  animation-delay: 0.05s;
+}
+.floating-leaf-2 {
+  --x: 34vw;
+  --y: -28vh;
+  --r: 90deg;
+  animation-delay: 0.12s;
+}
+.floating-leaf-3 {
+  --x: -42vw;
+  --y: 4vh;
+  --r: 65deg;
+  animation-delay: 0.19s;
+}
+.floating-leaf-4 {
+  --x: 40vw;
+  --y: 8vh;
+  --r: -90deg;
+  animation-delay: 0.26s;
+}
+.floating-leaf-5 {
+  --x: -28vw;
+  --y: 30vh;
+  --r: 110deg;
+  animation-delay: 0.33s;
+}
+.floating-leaf-6 {
+  --x: 34vw;
+  --y: 29vh;
+  --r: -65deg;
+  animation-delay: 0.4s;
+}
+.floating-leaf-7 {
+  --x: -12vw;
+  --y: -38vh;
+  --r: 75deg;
+  animation-delay: 0.47s;
+}
+.floating-leaf-8 {
+  --x: 12vw;
+  --y: 37vh;
+  --r: -110deg;
+  animation-delay: 0.54s;
+}
+.floating-leaf-9 {
+  --x: -44vw;
+  --y: -15vh;
+  --r: 120deg;
+  animation-delay: 0.61s;
+}
+.floating-leaf-10 {
+  --x: 44vw;
+  --y: -12vh;
+  --r: -80deg;
+  animation-delay: 0.68s;
+}
+.floating-leaf-11 {
+  --x: -20vw;
+  --y: 20vh;
+  --r: 90deg;
+  animation-delay: 0.75s;
+}
+.floating-leaf-12 {
+  --x: 22vw;
+  --y: -20vh;
+  --r: -100deg;
+  animation-delay: 0.82s;
+}
+.hero-bottom-art {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  background: linear-gradient(transparent, rgba(220, 203, 166, 0.22));
+  pointer-events: none;
+}
+.hero-bottom-art .sun {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(198, 161, 91, 0.13);
+  transform: translateX(-50%);
+}
+.hero-bottom-art .horizon {
+  position: absolute;
+  bottom: 16px;
+  width: 100%;
+  height: 1px;
+  background: rgba(143, 117, 72, 0.22);
+}
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes leafBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(0);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1)
+      rotate(var(--r));
+  }
+}
+@keyframes branchSway {
+  from {
+    rotate: -1.5deg;
+  }
+  to {
+    rotate: 1.5deg;
+  }
+}
+@keyframes arrowFloat {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    min-height: 100svh;
+    padding: 60px 18px 86px;
+  }
+  .hero::before {
+    inset: 10px;
+  }
+  .hero::after {
+    inset: 16px;
+  }
+  .hero-bismillah {
+    font-size: clamp(1.4rem, 6vw, 1.85rem);
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+  .hero-eyebrow {
+    font-size: 0.61rem;
+    letter-spacing: 0.13em;
+    margin-bottom: 15px;
+  }
+  .hero-names {
+    font-size: clamp(2.35rem, 9vw, 3.5rem);
+  }
+  .hero .ornament-divider {
+    margin: 14px auto;
+  }
+  .hero-subtitle {
+    font-size: 1.13rem;
+    margin-bottom: 14px;
+  }
+  .hero-date-highlight {
+    padding: 10px 15px;
+    margin-bottom: 17px;
+  }
+  .hero-date-highlight p {
+    font-size: 0.9rem;
+  }
+  .hero-event-details {
+    padding: 19px 14px 20px;
+    margin-bottom: 14px;
+  }
+  .hero-event-kicker {
+    font-size: 0.59rem;
+  }
+  .hero-event-details h2 {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+  }
+  .hero-event-info {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    width: min(100%, 270px);
+  }
+  .hero-event-item {
+    justify-content: flex-start;
+  }
+  .hero-info-divider {
+    width: 100%;
+    height: 1px;
+  }
+  .hero-event-item p {
+    font-size: 1.08rem;
+  }
+  .hero-branch {
+    width: 90px;
+    opacity: 0.17;
+  }
+  .hero-branch--left {
+    left: -55px;
+  }
+  .hero-branch--right {
+    right: -55px;
+  }
+}
+@media (max-width: 370px) {
+  .hero {
+    padding-inline: 14px;
+  }
+  .hero-names {
+    font-size: 2.15rem;
+  }
+  .hero-date-highlight p {
+    font-size: 0.82rem;
+  }
+  .hero-event-details {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content,
+  .hero-bismillah,
+  .hero-date-highlight,
+  .floating-leaf,
+  .hero-branch,
+  .hero-discover-link svg {
+    animation: none !important;
+  }
+  .hero-content {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =================================
+   WEDDING DATE – PREMIUM TYPOGRAPHY
+================================= */
+
+.hero-date-highlight {
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 15px 32px 17px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: rgba(198, 161, 91, 0.09);
+}
+
+.hero-date-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #a17d42;
+}
+
+.hero-date-highlight p {
+  margin: 0;
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* =================================
+   WEDDING TIME – PREMIUM TYPOGRAPHY
+================================= */
+
+.hero-event-item p {
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+
+/* Make VENUE and TIME labels clearer */
+.hero-event-item small {
+  margin-bottom: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  color: #a17d42;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 650px) {
+  .hero-date-highlight {
+    padding: 13px 18px 15px;
+    margin-bottom: 19px;
+  }
+
+  .hero-date-label {
+    font-size: 0.65rem;
+  }
+
+  .hero-date-highlight p {
+    font-size: clamp(1.65rem, 6.8vw, 2.2rem);
+    letter-spacing: 0.025em;
+  }
+
+  .hero-event-item p {
+    font-size: 1.25rem;
+  }
+
+  .hero-event-item small {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .hero-date-highlight p {
+    font-size: 1.45rem;
+  }
+
+  .hero-event-item p {
+    font-size: 1.12rem;
+  }
+}

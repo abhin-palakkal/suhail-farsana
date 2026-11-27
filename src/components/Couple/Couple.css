@@ -1,0 +1,108 @@
+.couple {
+  position: relative;
+  overflow: hidden;
+}
+.section-leaf {
+  position: absolute;
+  width: 145px;
+  color: #82906e;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.section-leaf--left {
+  left: -34px;
+  top: 25%;
+  transform: rotate(-20deg);
+}
+.section-leaf--right {
+  right: -34px;
+  bottom: 10%;
+  transform: rotate(155deg);
+}
+.couple-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 54px 1fr;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 760px);
+  margin: auto;
+}
+.person {
+  min-width: 0;
+  text-align: center;
+}
+.portrait-frame {
+  position: relative;
+  width: min(100%, 260px);
+  aspect-ratio: 0.78;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 150px 150px 8px 8px;
+  background: linear-gradient(145deg, #e7dcc5, #c9c2a7);
+  box-shadow: 0 12px 30px rgba(72, 57, 30, 0.1);
+}
+.portrait-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(32, 61, 39, 0.55);
+  font: 5rem var(--serif);
+}
+.person h3 {
+  margin: 0;
+  color: var(--green);
+  font: italic clamp(1.35rem, 3.5vw, 2.1rem)/1.15 var(--display);
+  text-wrap: balance;
+}
+.person-role {
+  margin: 5px 0 0;
+  color: #92784d;
+  font: italic 1rem var(--serif);
+}
+.couple-heart {
+  color: #9c7441;
+  font: 3rem var(--serif);
+  text-align: center;
+}
+.arranged-message {
+  width: min(100%, 650px);
+  margin: 40px auto 0;
+  padding: 20px 28px;
+  border-block: 1px solid rgba(198, 161, 91, 0.55);
+  color: #5b4b35;
+  font: italic clamp(1.1rem, 2.4vw, 1.35rem)/1.55 var(--serif);
+  text-align: center;
+}
+@media (max-width: 650px) {
+  .couple-grid {
+    grid-template-columns: 1fr 28px 1fr;
+    gap: 5px;
+  }
+  .portrait-frame {
+    width: min(100%, 170px);
+  }
+  .person h3 {
+    font-size: clamp(1rem, 4.4vw, 1.55rem);
+  }
+  .couple-heart {
+    font-size: 2rem;
+  }
+  .arranged-message {
+    margin-top: 28px;
+    padding: 16px 12px;
+  }
+  .section-leaf {
+    width: 95px;
+    opacity: 0.18;
+  }
+}
