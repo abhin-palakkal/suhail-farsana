@@ -1,2 +1,82 @@
-.events{overflow:hidden}.event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:min(100%,850px);margin:auto}.event-card{position:relative;padding:34px 22px 29px;text-align:center;border:1px solid rgba(198,161,91,.58);background:rgba(255,253,247,.65);box-shadow:0 10px 28px rgba(69,52,25,.045)}.event-card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(198,161,91,.18);pointer-events:none}.event-icon{margin:0 auto 13px;color:#9b7b45}.event-card h3{margin:0 0 16px;color:var(--green);font:italic 2rem var(--display)}.event-card p{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0;color:#594a35;font-size:.85rem}.event-card p svg{color:#9b7b45;flex-shrink:0}.event-note{display:block;margin-top:16px;color:#8c7856;font:italic 1rem var(--serif)}
-@media(max-width:650px){.event-grid{grid-template-columns:1fr;gap:14px}.event-card{padding:26px 16px}.event-card h3{font-size:1.8rem}}
+.events {
+  overflow: hidden;
+}
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: min(100%, 850px);
+  margin: auto;
+}
+.event-card {
+  position: relative;
+  padding: 34px 22px 29px;
+  text-align: center;
+  border: 1px solid rgba(198, 161, 91, 0.58);
+  background: rgba(255, 253, 247, 0.65);
+  box-shadow: 0 10px 28px rgba(69, 52, 25, 0.045);
+}
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(198, 161, 91, 0.18);
+  pointer-events: none;
+}
+.event-icon {
+  margin: 0 auto 13px;
+  color: #9b7b45;
+}
+.event-card h3 {
+  margin: 0 0 16px;
+  color: var(--green);
+  font: italic 2rem var(--display);
+}
+.event-card p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 9px 0;
+  color: #594a35;
+  font-size: 0.85rem;
+}
+.event-card p svg {
+  color: #9b7b45;
+  flex-shrink: 0;
+}
+.event-note {
+  display: block;
+  margin-top: 16px;
+  color: #8c7856;
+  font: italic 1rem var(--serif);
+}
+@media (max-width: 650px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .event-card {
+    padding: 26px 16px;
+  }
+  .event-card h3 {
+    font-size: 1.8rem;
+  }
+}
+
+.event-card .event-venue {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  color: var(--green);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.event-card .event-venue svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--gold);
+}

@@ -6,12 +6,12 @@ const weddingData = {
     'With the blessings of our families, we are delighted to invite you to the wedding ceremony of',
   weddingDate: '2026-12-28T11:00:00+05:30',
   weddingDateLabel: 'Monday, 28 December 2026',
-  weddingTime: '11:00 AM',
+  weddingTime: '12:00 AM',
   weddingVenue: 'Baithul Izza',
-  venueAddress: 'Bypass Road, Eranhipalam, Kozhikode, Kerala – 673006',
+  venueAddress: 'Vallikad, Vadakara, Kozhikode',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Grace+Convention+Centre+Kozhikode+Kerala',
-  websiteUrl: 'https://your-wedding-website.com',
+    'https://www.google.com/maps?q=11.640911102294922,75.588623046875&z=17&hl=en',
+  websiteUrl: 'https://suhail-farsana.vercel.app/',
   groomRole: 'Groom',
   brideRole: 'Bride',
   arrangedMessage:
@@ -23,20 +23,23 @@ const weddingData = {
   brideImage: '/images/bride.png',
   venueImage: '/images/venue.jpg',
   musicPath: '/audio/wedding-music.mp3',
+
   events: [
     {
       name: 'Nikkah',
-      date: '27 December 2026',
-      time: '4:00 PM',
+      date: 'Sunday, 27 December 2026',
+      time: '4:00 PM (Asr)',
+      venue: 'Global Convention Centre',
       icon: 'mehndi',
-      note: 'An evening of colour and celebration',
+      note: 'The Nikkah ceremony',
     },
     {
       name: 'Wedding',
-      date: '28 December 2026',
-      time: '11:00 AM',
+      date: 'Monday, 28 December 2026',
+      time: '12:00 AM – 3:00 PM',
+      venue: 'Baithul Izza, Vallikad, Vadakara',
       icon: 'rings',
-      note: 'The wedding ceremony',
+      note: 'At our residence',
     },
   ],
   gallery: [

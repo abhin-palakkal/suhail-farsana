@@ -124,7 +124,7 @@ export default function Hero() {
               </span>
               <div>
                 <small>TIME</small>
-                <p>11:00 AM – 3:00 PM</p>
+                <p>12:00 AM – 3:00 PM</p>
               </div>
             </div>
           </div>
