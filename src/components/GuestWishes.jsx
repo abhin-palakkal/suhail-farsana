@@ -266,7 +266,7 @@ export default function GuestWishes() {
 
             {/* Footer */}
             <div className="wishes-footer">
-              Made with love for Suhail & Farsana
+              Suhail & Farsana
               <Heart size={13} />
             </div>
           </div>
