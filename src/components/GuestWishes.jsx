@@ -11,21 +11,26 @@ import './GuestWishes.css';
 
 const EMOJIS = ['❤️', '💕', '🥰', '😍', '😊', '🎉', '💐', '✨'];
 
-const REACTIONS = ['❤️', '🥰', '😊', '🎉'];
+const REACTIONS = [
+  { emoji: '❤️', field: 'heart' },
+  { emoji: '🥰', field: 'happy' },
+  { emoji: '😊', field: 'smile' },
+  { emoji: '🎉', field: 'celebration' },
+];
 
 export default function GuestWishes() {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
   const [comment, setComment] = useState('');
   const [wishes, setWishes] = useState([]);
+
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
-  // Local reaction state
-  const [reactions, setReactions] = useState({});
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [reacting, setReacting] = useState({});
 
   useEffect(() => {
     if (isOpen) {
@@ -33,6 +38,7 @@ export default function GuestWishes() {
     }
   }, [isOpen]);
 
+  // Fetch all wishes from MongoDB
   const fetchWishes = async () => {
     try {
       setLoading(true);
@@ -53,6 +59,7 @@ export default function GuestWishes() {
     }
   };
 
+  // Submit a new wish
   const handleSubmit = async e => {
     e.preventDefault();
 
@@ -81,10 +88,12 @@ export default function GuestWishes() {
       }
 
       setWishes(prev => [data.wish, ...prev]);
+
       setName('');
       setComment('');
-      setSuccess('Your wish has been posted successfully!');
       setShowEmojiPicker(false);
+
+      setSuccess('Your wish has been posted successfully!');
     } catch (err) {
       setError(err.message || 'Something went wrong.');
     } finally {
@@ -92,28 +101,78 @@ export default function GuestWishes() {
     }
   };
 
-  // Add emoji to the message
+  // Add emoji to message
   const handleEmojiClick = emoji => {
-    setComment(prev => `${prev}${emoji}`);
+    setComment(prev => {
+      if (prev.length + emoji.length > 500) {
+        return prev;
+      }
+
+      return `${prev}${emoji}`;
+    });
   };
 
-  // Toggle a reaction on a wish
-  const handleReaction = (wishId, emoji) => {
-    setReactions(prev => {
-      const current = prev[wishId] || {};
+  // Add or remove a permanent reaction
+  const handleReaction = async (wishId, emoji, field) => {
+    const reactionKey = `${wishId}-${field}`;
 
-      return {
+    if (reacting[reactionKey]) return;
+
+    const wish = wishes.find(item => item._id === wishId);
+
+    if (!wish) return;
+
+    const currentCount = wish.reactions?.[field] || 0;
+
+    // Clicking again removes one reaction.
+    const action = 'add';
+
+    try {
+      setReacting(prev => ({
         ...prev,
-        [wishId]: {
-          ...current,
-          [emoji]: current[emoji] ? 0 : 1,
+        [reactionKey]: true,
+      }));
+
+      const response = await fetch(`${API}/wishes/${wishId}/reactions`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
         },
-      };
-    });
+        body: JSON.stringify({
+          emoji,
+          action,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Unable to update reaction.');
+      }
+
+      setWishes(prev =>
+        prev.map(item =>
+          item._id === wishId
+            ? {
+                ...item,
+                reactions: data.reactions,
+              }
+            : item
+        )
+      );
+    } catch (err) {
+      setError(err.message || 'Unable to update reaction.');
+    } finally {
+      setReacting(prev => ({
+        ...prev,
+        [reactionKey]: false,
+      }));
+    }
   };
 
   return (
     <>
+      {/* Floating button */}
       <button
         className="guest-wishes-trigger"
         onClick={() => setIsOpen(true)}
@@ -149,6 +208,7 @@ export default function GuestWishes() {
             <div className="wishes-content">
               <div className="wishes-list-heading">
                 <h3>Lovely Messages</h3>
+
                 <span>
                   {wishes.length} {wishes.length === 1 ? 'wish' : 'wishes'}
                 </span>
@@ -168,51 +228,52 @@ export default function GuestWishes() {
                 </div>
               ) : wishes.length > 0 ? (
                 <div className="wishes-list">
-                  {wishes.map(wish => {
-                    const wishReactions = reactions[wish._id] || {};
+                  {wishes.map(wish => (
+                    <article className="wish-card" key={wish._id}>
+                      <div className="wish-avatar">
+                        {wish.name.charAt(0).toUpperCase()}
+                      </div>
 
-                    return (
-                      <article className="wish-card" key={wish._id}>
-                        <div className="wish-avatar">
-                          {wish.name.charAt(0).toUpperCase()}
+                      <div className="wish-details">
+                        <div className="wish-meta">
+                          <h4 className="wish-name">
+                            {wish.name}
+                            <span className="wish-name-heart">❤️</span>
+                          </h4>
+
+                          <span>
+                            {new Date(wish.createdAt).toLocaleDateString()}
+                          </span>
                         </div>
 
-                        <div className="wish-details">
-                          <div className="wish-meta">
-                            <h4 className="wish-name">
-                              {wish.name}
-                              <span className="wish-name-heart">❤️</span>
-                            </h4>
+                        <p className="wish-message">{wish.comment}</p>
 
-                            <span>
-                              {new Date(wish.createdAt).toLocaleDateString()}
-                            </span>
-                          </div>
+                        {/* Permanent reactions */}
+                        <div className="wish-reactions">
+                          {REACTIONS.map(({ emoji, field }) => {
+                            const reactionKey = `${wish._id}-${field}`;
 
-                          <p className="wish-message">{wish.comment}</p>
-
-                          {/* Reactions */}
-                          <div className="wish-reactions">
-                            {REACTIONS.map(emoji => (
+                            return (
                               <button
                                 type="button"
-                                key={emoji}
-                                className={`wish-reaction ${
-                                  wishReactions[emoji] ? 'active' : ''
-                                }`}
-                                onClick={() => handleReaction(wish._id, emoji)}
+                                key={field}
+                                className="wish-reaction"
+                                disabled={Boolean(reacting[reactionKey])}
+                                onClick={() =>
+                                  handleReaction(wish._id, emoji, field)
+                                }
                                 aria-label={`React with ${emoji}`}
-                                aria-pressed={Boolean(wishReactions[emoji])}
                               >
                                 {emoji}
-                                <span>{wishReactions[emoji] || 0}</span>
+
+                                <span>{wish.reactions?.[field] || 0}</span>
                               </button>
-                            ))}
-                          </div>
+                            );
+                          })}
                         </div>
-                      </article>
-                    );
-                  })}
+                      </div>
+                    </article>
+                  ))}
                 </div>
               ) : (
                 <div className="wishes-empty">
@@ -276,11 +337,13 @@ export default function GuestWishes() {
                 )}
               </div>
 
+              {/* Form footer */}
               <div className="wishes-form-footer">
                 <span>{comment.length}/500</span>
 
                 <button type="submit" disabled={submitting}>
                   <Send size={16} />
+
                   {submitting ? 'Posting...' : 'Post Wish'}
                 </button>
               </div>
