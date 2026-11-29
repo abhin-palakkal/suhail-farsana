@@ -1,0 +1,373 @@
+/* GUEST WISHES FLOATING BUTTON */
+
+.guest-wishes-trigger {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 22px;
+  border: 1px solid #b89450;
+  border-radius: 40px;
+  background: #203d2b;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(30, 45, 30, 0.16);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.guest-wishes-trigger:hover {
+  background: #2c5038;
+  transform: translateY(-3px);
+}
+
+/* ================================
+   OVERLAY
+================================ */
+
+.wishes-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 30, 23, 0.58);
+  backdrop-filter: blur(5px);
+}
+
+/* ================================
+   MODAL
+================================ */
+
+.wishes-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d3b879;
+  border-radius: 18px;
+  background: #faf7ee;
+  color: #263e2e;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
+  animation: wishesAppear 0.25s ease;
+}
+
+@keyframes wishesAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.wishes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 25px 25px 20px;
+  border-bottom: 1px solid #e9e0cf;
+}
+
+.wishes-eyebrow {
+  color: #a17d43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.wishes-header h2 {
+  margin: 8px 0 5px;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #203d2b;
+}
+
+.wishes-header p {
+  margin: 0;
+  color: #817765;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.wishes-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5dac5;
+  border-radius: 50%;
+  background: transparent;
+  color: #344a37;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wishes-close:hover {
+  background: #eee7d8;
+}
+
+/* ================================
+   WISHES CONTENT
+================================ */
+
+.wishes-content {
+  min-height: 170px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 20px 25px;
+}
+
+.wishes-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.wishes-list-heading h3,
+.wishes-form h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.wishes-list-heading span {
+  color: #9b896d;
+  font-size: 12px;
+}
+
+/* Empty state */
+
+.wishes-empty {
+  padding: 22px 10px;
+  text-align: center;
+  color: #a58a5c;
+}
+
+.wishes-empty h3 {
+  margin: 12px 0 7px;
+  color: #344a37;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.wishes-empty p {
+  max-width: 270px;
+  margin: auto;
+  color: #8a806f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ================================
+   WISH CARD
+================================ */
+
+.wishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wish-card {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee6d8;
+}
+
+.wish-avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e9e3d1;
+  color: #38543c;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.wish-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-meta h4 {
+  margin: 0;
+  color: #304532;
+  font-size: 14px;
+}
+
+.wish-meta span {
+  color: #a39885;
+  font-size: 10px;
+}
+
+.wish-details p {
+  margin: 7px 0;
+  color: #6e6658;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.wish-heart {
+  color: #b58c53;
+}
+
+/* ================================
+   FORM
+================================ */
+
+.wishes-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 25px;
+  border-top: 1px solid #e9e0cf;
+  background: #f6f1e6;
+}
+
+.wishes-form h3 {
+  margin-bottom: 2px;
+}
+
+.wishes-form input,
+.wishes-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #e2d8c5;
+  border-radius: 8px;
+  outline: none;
+  background: #fffdf8;
+  color: #304532;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.wishes-form input:focus,
+.wishes-form textarea:focus {
+  border-color: #a98a4e;
+}
+
+.wishes-form input::placeholder,
+.wishes-form textarea::placeholder {
+  color: #a69a86;
+}
+
+.wishes-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wishes-form-footer span {
+  color: #a39885;
+  font-size: 11px;
+}
+
+.wishes-form-footer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 19px;
+  border: 1px solid #b89450;
+  border-radius: 30px;
+  background: #203d2b;
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wishes-form-footer button:hover {
+  background: #2c5038;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.wishes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px;
+  color: #a28a63;
+  font-size: 11px;
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+  .guest-wishes-trigger {
+    right: 16px;
+    bottom: 145px;
+    padding: 12px 17px;
+    font-size: 12px;
+  }
+
+  .wishes-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .wishes-modal {
+    max-width: none;
+    max-height: 88vh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+  }
+
+  .wishes-header {
+    padding: 21px 20px 17px;
+  }
+
+  .wishes-header h2 {
+    font-size: 28px;
+  }
+
+  .wishes-content {
+    padding: 17px 20px;
+    max-height: 260px;
+  }
+
+  .wishes-form {
+    padding: 17px 20px;
+  }
+}

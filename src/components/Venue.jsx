@@ -1,8 +1,8 @@
 import '././Venue/Venue.css';
-import { MapPin, Navigation } from 'lucide-react'
-import weddingData from '../data/weddingData'
-import BotanicalDecoration from './BotanicalDecoration'
-import DecorativeDivider from './DecorativeDivider'
+import { MapPin, Navigation } from 'lucide-react';
+import weddingData from '../data/weddingData';
+import BotanicalDecoration from './BotanicalDecoration';
+import DecorativeDivider from './DecorativeDivider';
 
 export default function Venue() {
   return (
@@ -15,17 +15,32 @@ export default function Venue() {
       </div>
       <div className="venue-layout" data-reveal>
         <div className="venue-photo">
-          <img src={weddingData.venueImage} alt={weddingData.weddingVenue} onError={(event) => { event.currentTarget.style.display = 'none' }} />
-          <div className="venue-photo-placeholder"><span>Our Wedding Venue</span></div>
+          <img
+            src={weddingData.venueImage}
+            alt={weddingData.weddingVenue}
+            onError={event => {
+              event.currentTarget.style.display = 'none';
+            }}
+          />
+          <div className="venue-photo-placeholder">
+            <span></span>
+          </div>
         </div>
         <div className="venue-details">
-          <h3><MapPin size={20} /> {weddingData.weddingVenue}</h3>
+          <h3>
+            <MapPin size={20} /> {weddingData.weddingVenue}
+          </h3>
           <p>{weddingData.venueAddress}</p>
-          <a className="map-button" href={weddingData.mapsUrl} target="_blank" rel="noreferrer">
+          <a
+            className="map-button"
+            href={weddingData.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             <Navigation size={16} /> Open in Google Maps
           </a>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,2 +1,12 @@
-.scroll-top{right:22px;bottom:88px;color:var(--green);background:var(--paper)}
-@media(max-width:650px){.scroll-top{right:14px;bottom:76px}}
+.scroll-top {
+  right: 22px;
+  bottom: 88px;
+  color: var(--green);
+  background: var(--paper);
+}
+@media (max-width: 650px) {
+  .scroll-top {
+    right: 14px;
+    bottom: 120px;
+  }
+}

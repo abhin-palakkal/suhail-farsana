@@ -12,6 +12,7 @@ import MusicPlayer from './components/MusicPlayer';
 import ShareInvitation from './components/ShareInvitation';
 import ScrollToTop from './components/ScrollToTop';
 import useScrollReveal from './hooks/useScrollReveal';
+import GuestWishes from './components/GuestWishes';
 import './styles/global.css';
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
           <InvitationMessage />
           <Footer />
           <div className="floating-actions">
+            <GuestWishes />
             <ShareInvitation />
           </div>
           <MusicPlayer />
