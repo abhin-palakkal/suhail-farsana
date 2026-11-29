@@ -11,13 +11,6 @@ import './GuestWishes.css';
 
 const EMOJIS = ['❤️', '💕', '🥰', '😍', '😊', '🎉', '💐', '✨'];
 
-const REACTIONS = [
-  { emoji: '❤️', field: 'heart' },
-  { emoji: '🥰', field: 'happy' },
-  { emoji: '😊', field: 'smile' },
-  { emoji: '🎉', field: 'celebration' },
-];
-
 export default function GuestWishes() {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
@@ -30,7 +23,6 @@ export default function GuestWishes() {
   const [success, setSuccess] = useState('');
 
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [reacting, setReacting] = useState({});
 
   useEffect(() => {
     if (isOpen) {
@@ -38,7 +30,7 @@ export default function GuestWishes() {
     }
   }, [isOpen]);
 
-  // Fetch all wishes from MongoDB
+  // Fetch wishes from MongoDB
   const fetchWishes = async () => {
     try {
       setLoading(true);
@@ -101,7 +93,7 @@ export default function GuestWishes() {
     }
   };
 
-  // Add emoji to message
+  // Add emoji to the message
   const handleEmojiClick = emoji => {
     setComment(prev => {
       if (prev.length + emoji.length > 500) {
@@ -112,67 +104,9 @@ export default function GuestWishes() {
     });
   };
 
-  // Add or remove a permanent reaction
-  const handleReaction = async (wishId, emoji, field) => {
-    const reactionKey = `${wishId}-${field}`;
-
-    if (reacting[reactionKey]) return;
-
-    const wish = wishes.find(item => item._id === wishId);
-
-    if (!wish) return;
-
-    const currentCount = wish.reactions?.[field] || 0;
-
-    // Clicking again removes one reaction.
-    const action = 'add';
-
-    try {
-      setReacting(prev => ({
-        ...prev,
-        [reactionKey]: true,
-      }));
-
-      const response = await fetch(`${API}/wishes/${wishId}/reactions`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          emoji,
-          action,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Unable to update reaction.');
-      }
-
-      setWishes(prev =>
-        prev.map(item =>
-          item._id === wishId
-            ? {
-                ...item,
-                reactions: data.reactions,
-              }
-            : item
-        )
-      );
-    } catch (err) {
-      setError(err.message || 'Unable to update reaction.');
-    } finally {
-      setReacting(prev => ({
-        ...prev,
-        [reactionKey]: false,
-      }));
-    }
-  };
-
   return (
     <>
-      {/* Floating button */}
+      {/* Floating Guest Wishes Button */}
       <button
         className="guest-wishes-trigger"
         onClick={() => setIsOpen(true)}
@@ -204,7 +138,7 @@ export default function GuestWishes() {
               </button>
             </div>
 
-            {/* Wishes list */}
+            {/* Wishes List */}
             <div className="wishes-content">
               <div className="wishes-list-heading">
                 <h3>Lovely Messages</h3>
@@ -238,6 +172,7 @@ export default function GuestWishes() {
                         <div className="wish-meta">
                           <h4 className="wish-name">
                             {wish.name}
+
                             <span className="wish-name-heart">❤️</span>
                           </h4>
 
@@ -247,30 +182,6 @@ export default function GuestWishes() {
                         </div>
 
                         <p className="wish-message">{wish.comment}</p>
-
-                        {/* Permanent reactions */}
-                        <div className="wish-reactions">
-                          {REACTIONS.map(({ emoji, field }) => {
-                            const reactionKey = `${wish._id}-${field}`;
-
-                            return (
-                              <button
-                                type="button"
-                                key={field}
-                                className="wish-reaction"
-                                disabled={Boolean(reacting[reactionKey])}
-                                onClick={() =>
-                                  handleReaction(wish._id, emoji, field)
-                                }
-                                aria-label={`React with ${emoji}`}
-                              >
-                                {emoji}
-
-                                <span>{wish.reactions?.[field] || 0}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
                       </div>
                     </article>
                   ))}
@@ -289,7 +200,7 @@ export default function GuestWishes() {
               )}
             </div>
 
-            {/* Wish form */}
+            {/* Wish Form */}
             <form className="wishes-form" onSubmit={handleSubmit}>
               <h3>Leave Your Wishes</h3>
 
@@ -311,7 +222,7 @@ export default function GuestWishes() {
                 required
               />
 
-              {/* Emoji picker */}
+              {/* Emoji Picker */}
               <div className="emoji-picker-section">
                 <button
                   type="button"
@@ -337,7 +248,7 @@ export default function GuestWishes() {
                 )}
               </div>
 
-              {/* Form footer */}
+              {/* Form Footer */}
               <div className="wishes-form-footer">
                 <span>{comment.length}/500</span>
 
