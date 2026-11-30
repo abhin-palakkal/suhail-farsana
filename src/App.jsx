@@ -17,10 +17,13 @@ import './styles/global.css';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
+
   useScrollReveal(opened);
 
   return (
     <>
+      <MusicPlayer startMusic={opened} />
+
       {!opened ? (
         <InvitationCover onOpen={() => setOpened(true)} />
       ) : (
@@ -33,11 +36,12 @@ export default function App() {
           <Venue />
           <InvitationMessage />
           <Footer />
+
           <div className="floating-actions">
             <GuestWishes />
             <ShareInvitation />
           </div>
-          <MusicPlayer />
+
           <ScrollToTop />
         </main>
       )}
