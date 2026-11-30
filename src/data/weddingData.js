@@ -21,7 +21,7 @@ const weddingData = {
   closingMessage: 'We look forward to your presence!',
   groomImage: '/images/groom.png',
   brideImage: '/images/bride.png',
-  venueImage: '/images/venue.png',
+  venueImage: '/images/venue-map.png',
   musicPath: '/audio/wedding-music.mp3',
 
   events: [
