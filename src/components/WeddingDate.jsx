@@ -1,8 +1,8 @@
 import '././WeddingDate/WeddingDate.css';
-import { Gem, MapPin } from 'lucide-react'
-import weddingData from '../data/weddingData'
-import DecorativeDivider from './DecorativeDivider'
-import './WeddingDate/WeddingDate.css'
+import { Gem, MapPin } from 'lucide-react';
+import weddingData from '../data/weddingData';
+import DecorativeDivider from './DecorativeDivider';
+import './WeddingDate/WeddingDate.css';
 
 export default function WeddingDate() {
   return (
@@ -13,14 +13,26 @@ export default function WeddingDate() {
         <h2>Wedding Ceremony</h2>
         <DecorativeDivider light />
         <div className="date-display">
-          <span>{new Date(weddingData.weddingDate).toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</span>
+          <span>
+            {new Date(weddingData.weddingDate)
+              .toLocaleDateString('en-US', { weekday: 'short' })
+              .toUpperCase()}
+          </span>
           <strong>{new Date(weddingData.weddingDate).getDate()}</strong>
-          <span>{new Date(weddingData.weddingDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}<br />{new Date(weddingData.weddingDate).getFullYear()}</span>
+          <span>
+            {new Date(weddingData.weddingDate)
+              .toLocaleDateString('en-US', { month: 'short' })
+              .toUpperCase()}
+            <br />
+            {new Date(weddingData.weddingDate).getFullYear()}
+          </span>
         </div>
         <p className="date-time">{weddingData.weddingTime}</p>
-        <p className="date-venue"><MapPin size={16} /> {weddingData.weddingVenue}</p>
-        <p className="date-location">Kozhikode, Kerala</p>
+        <p className="date-venue">
+          <MapPin size={16} /> {weddingData.weddingVenue}
+        </p>
+        <p className="date-location">Vallikad, Vadakara</p>
       </div>
     </section>
-  )
+  );
 }
