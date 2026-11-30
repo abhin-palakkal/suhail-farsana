@@ -1,2 +1,73 @@
-.venue{overflow:hidden}.venue-leaf{top:15%;right:-35px}.venue-layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(24px,5vw,54px);width:min(100%,980px);margin:auto}.venue-photo{position:relative;min-height:330px;overflow:hidden;border:1px solid var(--gold);background:linear-gradient(135deg,#d9cfb8,#8a987a);box-shadow:0 15px 35px rgba(72,57,30,.1)}.venue-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.venue-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:rgba(32,61,39,.72);font:italic 1.5rem var(--serif)}.venue-details h3{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;color:var(--green);font:600 clamp(1.35rem,3vw,1.8rem)/1.2 var(--serif)}.venue-details h3 svg{flex:0 0 auto;color:#9b7b45}.venue-details p{margin-bottom:22px;color:#695a43;font:1.12rem/1.65 var(--serif)}.map-button{padding:12px 20px}
-@media(max-width:700px){.venue-layout{grid-template-columns:1fr;gap:22px}.venue-photo{min-height:230px}.venue-details{text-align:center}.venue-details h3{justify-content:center}}
+.venue {
+  overflow: hidden;
+}
+.venue-leaf {
+  top: 15%;
+  right: -35px;
+}
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 54px);
+  width: min(100%, 980px);
+  margin: auto;
+}
+.venue-photo {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #d9cfb8, #8a987a);
+  box-shadow: 0 15px 35px rgba(72, 57, 30, 0.1);
+}
+.venue-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* object-fit: cover; */
+}
+.venue-photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(32, 61, 39, 0.72);
+  font: italic 1.5rem var(--serif);
+}
+.venue-details h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--green);
+  font: 600 clamp(1.35rem, 3vw, 1.8rem)/1.2 var(--serif);
+}
+.venue-details h3 svg {
+  flex: 0 0 auto;
+  color: #9b7b45;
+}
+.venue-details p {
+  margin-bottom: 22px;
+  color: #695a43;
+  font: 1.12rem/1.65 var(--serif);
+}
+.map-button {
+  padding: 12px 20px;
+}
+@media (max-width: 700px) {
+  .venue-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .venue-photo {
+    min-height: 230px;
+  }
+  .venue-details {
+    text-align: center;
+  }
+  .venue-details h3 {
+    justify-content: center;
+  }
+}
