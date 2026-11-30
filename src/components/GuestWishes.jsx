@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   MessageCircle,
   X,
@@ -6,6 +6,7 @@ import {
   Heart,
   MessageSquareHeart,
 } from 'lucide-react';
+
 import API from '../services/api';
 import './GuestWishes.css';
 
@@ -21,41 +22,89 @@ export default function GuestWishes() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      fetchWishes();
+  // Prevent duplicate requests and unnecessary fetching
+  const hasLoaded = useRef(false);
+  const fetchPromise = useRef(null);
+
+  // Fetch wishes and cache successful results
+  const fetchWishes = useCallback(async () => {
+    if (hasLoaded.current) return;
+
+    // Reuse an existing request if one is already running
+    if (fetchPromise.current) {
+      return fetchPromise.current;
     }
-  }, [isOpen]);
 
-  // Fetch wishes from MongoDB
-  const fetchWishes = async () => {
-    try {
-      setLoading(true);
-      setError('');
+    const request = (async () => {
+      try {
+        setLoading(true);
+        setError('');
 
-      const response = await fetch(`${API}/wishes`);
+        const response = await fetch(`${API}/wishes`);
 
-      if (!response.ok) {
-        throw new Error('Unable to load wishes.');
+        if (!response.ok) {
+          throw new Error('Unable to load wishes. Please try again.');
+        }
+
+        const data = await response.json();
+
+        setWishes(data.wishes || []);
+        hasLoaded.current = true;
+      } catch (err) {
+        setError(err.message || 'Something went wrong.');
+        hasLoaded.current = false;
+      } finally {
+        setLoading(false);
+        fetchPromise.current = null;
+      }
+    })();
+
+    fetchPromise.current = request;
+
+    return request;
+  }, []);
+
+  // Wake Render and preload wishes in the background
+  useEffect(() => {
+    let cancelled = false;
+
+    const initializeWishes = async () => {
+      try {
+        // Health endpoint helps wake up the sleeping Render server
+        await fetch(`${API}/health`);
+      } catch {
+        // Continue to the wishes request even if health check fails
       }
 
-      const data = await response.json();
-      setWishes(data.wishes || []);
-    } catch (err) {
-      setError(err.message || 'Something went wrong.');
-    } finally {
-      setLoading(false);
+      if (!cancelled) {
+        await fetchWishes();
+      }
+    };
+
+    initializeWishes();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchWishes]);
+
+  // Retry if the visitor opens the modal before data is loaded
+  useEffect(() => {
+    if (isOpen && !hasLoaded.current) {
+      fetchWishes();
     }
-  };
+  }, [isOpen, fetchWishes]);
 
   // Submit a new wish
   const handleSubmit = async e => {
     e.preventDefault();
 
-    if (!name.trim() || !comment.trim()) return;
+    const trimmedName = name.trim();
+    const trimmedComment = comment.trim();
+
+    if (!trimmedName || !trimmedComment || submitting) return;
 
     try {
       setSubmitting(true);
@@ -68,8 +117,8 @@ export default function GuestWishes() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          name: name.trim(),
-          comment: comment.trim(),
+          name: trimmedName,
+          comment: trimmedComment,
         }),
       });
 
@@ -79,7 +128,11 @@ export default function GuestWishes() {
         throw new Error(data.message || 'Unable to post your wish.');
       }
 
+      // Add the new wish immediately to the cached list
       setWishes(prev => [data.wish, ...prev]);
+
+      // Update cache status
+      hasLoaded.current = true;
 
       setName('');
       setComment('');
@@ -104,6 +157,14 @@ export default function GuestWishes() {
     });
   };
 
+  // Close modal
+  const closeModal = () => {
+    setIsOpen(false);
+    setError('');
+    setSuccess('');
+    setShowEmojiPicker(false);
+  };
+
   return (
     <>
       {/* Floating Guest Wishes Button */}
@@ -117,7 +178,7 @@ export default function GuestWishes() {
       </button>
 
       {isOpen && (
-        <div className="wishes-overlay" onClick={() => setIsOpen(false)}>
+        <div className="wishes-overlay" onClick={closeModal}>
           <div className="wishes-modal" onClick={e => e.stopPropagation()}>
             {/* Header */}
             <div className="wishes-header">
@@ -131,7 +192,7 @@ export default function GuestWishes() {
 
               <button
                 className="wishes-close"
-                onClick={() => setIsOpen(false)}
+                onClick={closeModal}
                 aria-label="Close"
               >
                 <X size={20} />
@@ -148,16 +209,20 @@ export default function GuestWishes() {
                 </span>
               </div>
 
-              {loading ? (
+              {loading && wishes.length === 0 ? (
                 <div className="wishes-empty">
-                  <p>Loading wishes...</p>
+                  <p>Preparing your lovely messages...</p>
                 </div>
               ) : error && wishes.length === 0 ? (
                 <div className="wishes-empty">
                   <p>{error}</p>
 
-                  <button type="button" onClick={fetchWishes}>
-                    Try again
+                  <button
+                    type="button"
+                    onClick={fetchWishes}
+                    disabled={loading}
+                  >
+                    {loading ? 'Loading...' : 'Try again'}
                   </button>
                 </div>
               ) : wishes.length > 0 ? (
@@ -197,6 +262,10 @@ export default function GuestWishes() {
                     memorable.
                   </p>
                 </div>
+              )}
+
+              {error && wishes.length > 0 && (
+                <p className="wishes-error">{error}</p>
               )}
             </div>
 
