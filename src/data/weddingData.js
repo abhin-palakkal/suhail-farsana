@@ -36,7 +36,7 @@ const weddingData = {
     {
       name: 'Wedding',
       date: 'Monday, 28 December 2026',
-      time: '12:00 AM – 3:00 PM',
+      time: '12:00 PM – 3:00 PM',
       venue: 'Baithul Izza, Vallikad, Vadakara',
       icon: 'rings',
       note: 'At our residence',
