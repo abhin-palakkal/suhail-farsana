@@ -6,7 +6,7 @@ const weddingData = {
     'With the blessings of our families, we are delighted to invite you to the wedding ceremony of',
   weddingDate: '2026-12-28T11:00:00+05:30',
   weddingDateLabel: 'Monday, 28 December 2026',
-  weddingTime: '12:00 AM',
+  weddingTime: '12:00 PM',
   weddingVenue: 'Baithul Izza',
   venueAddress: 'Vallikad, Vadakara, Kozhikode',
   mapsUrl:
