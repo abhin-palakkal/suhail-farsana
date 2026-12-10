@@ -1,6 +1,6 @@
 const weddingData = {
   groomName: 'Suhail Kasim',
-  brideName: 'Farsana Farooque',
+  brideName: 'Dr. Farsana Farooque',
   invitationTitle: 'Wedding Invitation',
   invitationIntro:
     'With the blessings of our families, we are delighted to invite you to the wedding ceremony of',
