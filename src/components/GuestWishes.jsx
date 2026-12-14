@@ -12,6 +12,8 @@ import './GuestWishes.css';
 
 const EMOJIS = ['❤️', '💕', '🥰', '😍', '😊', '🎉', '💐', '✨'];
 
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
 export default function GuestWishes() {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
@@ -24,37 +26,52 @@ export default function GuestWishes() {
   const [success, setSuccess] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
-  // Prevent duplicate requests and unnecessary fetching
   const hasLoaded = useRef(false);
   const fetchPromise = useRef(null);
 
-  // Fetch wishes and cache successful results
+  // Fetch wishes with automatic retries
   const fetchWishes = useCallback(async () => {
     if (hasLoaded.current) return;
 
-    // Reuse an existing request if one is already running
     if (fetchPromise.current) {
       return fetchPromise.current;
     }
 
     const request = (async () => {
+      setLoading(true);
+      setError('');
+
       try {
-        setLoading(true);
-        setError('');
+        let lastError;
 
-        const response = await fetch(`${API}/wishes`);
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const response = await fetch(`${API}/wishes`);
 
-        if (!response.ok) {
-          throw new Error('Unable to load wishes. Please try again.');
+            if (!response.ok) {
+              throw new Error('Unable to load wishes.');
+            }
+
+            const data = await response.json();
+
+            setWishes(data.wishes || []);
+            hasLoaded.current = true;
+
+            return;
+          } catch (err) {
+            lastError = err;
+
+            if (attempt < 2) {
+              await delay(2500);
+            }
+          }
         }
 
-        const data = await response.json();
-
-        setWishes(data.wishes || []);
-        hasLoaded.current = true;
-      } catch (err) {
-        setError(err.message || 'Something went wrong.');
-        hasLoaded.current = false;
+        throw lastError;
+      } catch {
+        setError(
+          'Our messages are taking a little longer than expected. Please try again.'
+        );
       } finally {
         setLoading(false);
         fetchPromise.current = null;
@@ -66,16 +83,15 @@ export default function GuestWishes() {
     return request;
   }, []);
 
-  // Wake Render and preload wishes in the background
+  // Wake Render and preload wishes
   useEffect(() => {
     let cancelled = false;
 
     const initializeWishes = async () => {
       try {
-        // Health endpoint helps wake up the sleeping Render server
         await fetch(`${API}/health`);
       } catch {
-        // Continue to the wishes request even if health check fails
+        // The wishes request will retry automatically.
       }
 
       if (!cancelled) {
@@ -90,7 +106,7 @@ export default function GuestWishes() {
     };
   }, [fetchWishes]);
 
-  // Retry if the visitor opens the modal before data is loaded
+  // Retry if the modal opens before wishes are loaded
   useEffect(() => {
     if (isOpen && !hasLoaded.current) {
       fetchWishes();
@@ -128,10 +144,7 @@ export default function GuestWishes() {
         throw new Error(data.message || 'Unable to post your wish.');
       }
 
-      // Add the new wish immediately to the cached list
       setWishes(prev => [data.wish, ...prev]);
-
-      // Update cache status
       hasLoaded.current = true;
 
       setName('');
@@ -146,13 +159,10 @@ export default function GuestWishes() {
     }
   };
 
-  // Add emoji to the message
+  // Add emoji to message
   const handleEmojiClick = emoji => {
     setComment(prev => {
-      if (prev.length + emoji.length > 500) {
-        return prev;
-      }
-
+      if (prev.length + emoji.length > 500) return prev;
       return `${prev}${emoji}`;
     });
   };
@@ -167,7 +177,6 @@ export default function GuestWishes() {
 
   return (
     <>
-      {/* Floating Guest Wishes Button */}
       <button
         className="guest-wishes-trigger"
         onClick={() => setIsOpen(true)}
@@ -184,9 +193,7 @@ export default function GuestWishes() {
             <div className="wishes-header">
               <div>
                 <span className="wishes-eyebrow">A LITTLE LOVE</span>
-
                 <h2>Guest Wishes</h2>
-
                 <p>Leave your blessings for Suhail & Farsana.</p>
               </div>
 
@@ -203,7 +210,6 @@ export default function GuestWishes() {
             <div className="wishes-content">
               <div className="wishes-list-heading">
                 <h3>Lovely Messages</h3>
-
                 <span>
                   {wishes.length} {wishes.length === 1 ? 'wish' : 'wishes'}
                 </span>
@@ -211,10 +217,17 @@ export default function GuestWishes() {
 
               {loading && wishes.length === 0 ? (
                 <div className="wishes-empty">
-                  <p>Preparing your lovely messages...</p>
+                  <Heart size={30} />
+                  <h3>Preparing your lovely messages...</h3>
+                  <p>
+                    Our wishes are taking a little moment to arrive. Thank you
+                    for waiting! ❤️
+                  </p>
+                  <span>Loading...</span>
                 </div>
               ) : error && wishes.length === 0 ? (
                 <div className="wishes-empty">
+                  <MessageSquareHeart size={35} />
                   <p>{error}</p>
 
                   <button
@@ -237,7 +250,6 @@ export default function GuestWishes() {
                         <div className="wish-meta">
                           <h4 className="wish-name">
                             {wish.name}
-
                             <span className="wish-name-heart">❤️</span>
                           </h4>
 
@@ -254,9 +266,7 @@ export default function GuestWishes() {
               ) : (
                 <div className="wishes-empty">
                   <MessageSquareHeart size={35} />
-
                   <h3>Be the first to leave a wish!</h3>
-
                   <p>
                     Your kind words will make their special day even more
                     memorable.
@@ -323,13 +333,11 @@ export default function GuestWishes() {
 
                 <button type="submit" disabled={submitting}>
                   <Send size={16} />
-
                   {submitting ? 'Posting...' : 'Post Wish'}
                 </button>
               </div>
 
               {error && <p className="wishes-error">{error}</p>}
-
               {success && <p className="wishes-success">{success}</p>}
             </form>
 
